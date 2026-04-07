@@ -1,0 +1,20 @@
+### 1. Key가 없는 메시지 전송 (분산/Sticky 파티셔너 확인용)
+POST http://localhost:8081/api/kafka/send
+Content-Type: application/x-www-form-urlencoded
+
+message=HelloKafkaFromHttpFile
+
+###
+
+### 2. Key가 있는 메시지 전송 (순서 보장 확인용)
+POST http://localhost:8081/api/kafka/send
+Content-Type: application/x-www-form-urlencoded
+
+key=ORD-999&message=OrderCreated
+
+
+### 3. 고의적 에러 발생 데이터 전송 (Retry 백오프 및 DLT 이동 확인)
+POST http://localhost:8081/api/kafka/send-v2
+Content-Type: application/x-www-form-urlencoded
+
+key=USER-200&message=error_PaymentFailedEvent

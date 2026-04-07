@@ -1,0 +1,19 @@
+spring:
+  kafka:
+    # 카프카 브로커(서버) 주소 (로컬 Docker 환경)
+    bootstrap-servers: localhost:9092
+
+    # [Producer 설정] 데이터를 쏠 때 문자열(String)로 직렬화해서 보냅니다.
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+    # [Consumer 설정] 데이터를 읽어올 때 문자열(String)로 역직렬화해서 읽습니다.
+    consumer:
+      group-id: my-study-group # 기본 컨슈머 그룹 ID
+      auto-offset-reset: earliest # 오프셋이 없을 경우 가장 처음 데이터부터 읽음
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+server:
+  port: 8081
