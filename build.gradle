@@ -28,6 +28,9 @@ dependencies {
 	testCompileOnly 'org.projectlombok:lombok'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 	testAnnotationProcessor 'org.projectlombok:lombok'
+
+	// 👇 새롭게 추가할 카프카 스트림즈 의존성
+	implementation 'org.apache.kafka:kafka-streams'
 }
 
 tasks.named('test') {

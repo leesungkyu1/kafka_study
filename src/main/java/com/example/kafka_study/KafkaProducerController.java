@@ -20,7 +20,7 @@ public class KafkaProducerController {
             @RequestParam String message
     ){
 
-        producerService.sendMessage(key, message);
+        producerService.sendMessageWithRaceId(key, message);
         return ResponseEntity.ok("메시지가 성공적으로 카프카로 전송되었습니다. (Key: " + key + ")");
     }
 }

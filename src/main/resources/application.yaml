@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: my-kafka-streams-app
   kafka:
     # 카프카 브로커(서버) 주소 (로컬 Docker 환경)
     bootstrap-servers: localhost:9092
@@ -14,6 +16,15 @@ spring:
       auto-offset-reset: earliest # 오프셋이 없을 경우 가장 처음 데이터부터 읽음
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+    streams:
+      application-id: ${spring.application.name}
+      properties:
+        # [핵심 1] 과거에 프로듀서가 쏴둔 데이터도 무시하지 않고 처음부터 다 읽어옵니다.
+        auto.offset.reset: earliest
+        # [핵심 2] 파이프라인에서 꺼낼 때 기본적으로 String 타입으로 꺼내도록 강제합니다. (Serdes$StringSerde 주의)
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
 
 server:
   port: 8081

@@ -69,4 +69,17 @@ public class ConsumerService {
         // 이곳에 슬랙(Slack) 알림, 관리자 DB 적재 등의 장애 대응 로직이 들어갑니다.
 
     }
+
+    @KafkaListener(topics = "vip-order-topic", groupId = "vip-group")
+    public void consumeVIPIdempotency(ConsumerRecord<String, String> record, @Header(value = "X-Trace-Id", required = false) byte[] traceIdBytes){
+        // record 객체에서 게터(Getter)로 원하는 것을 다 꺼내 쓸 수 있습니다.
+        String key = record.key();
+        String value = record.value();
+        int partition = record.partition();
+        long offset = record.offset();
+        long timestamp = record.timestamp();
+        log.info("원본 레코드 해체 완료: 파티션={}, 오프셋={}, 키={}, 값={}",
+                partition, offset, key, value);
+
+    }
 }

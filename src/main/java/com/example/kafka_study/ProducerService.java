@@ -17,7 +17,7 @@ public class ProducerService {
 
     private final KafkaTemplate<String, String> kafkaTemplate;
 
-    private static final String TOPIC_NAME = "practice-topic";
+    private static final String TOPIC_NAME = "order-topic";
 
     public void sendMessage(String key, String message){
         log.info("Produce Message - Key: {}, Value: {}", key, message);
@@ -36,7 +36,7 @@ public class ProducerService {
         // 카프카 메시지 헤더에 트랜잭션 ID 주입
         record.headers().add("X-Trace-Id", traceId.getBytes(StandardCharsets.UTF_8));
 
-        log.info("🚀 [Producer] 메시지 발행 완료 - Key: {}, TraceId: {}", key, traceId);
+        log.info("🚀 [Producer] 메시지 발행 완료 - Key: {}, Topic:{},  TraceId: {}", key, TOPIC_NAME, traceId);
         kafkaTemplate.send(record);
     }
 }
